@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>마케팅 예상문제집 | 연세대학교</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Sans+JP:wght@400;500&display=swap');
+
+  :root {
+    --bg: #f5f4f0;
+    --card: #ffffff;
+    --border: #e2e0d8;
+    --text: #1a1a1a;
+    --muted: #6b6b6b;
+    --accent: #2563eb;
+    --accent-light: #eff6ff;
+    --success: #16a34a;
+    --success-light: #f0fdf4;
+    --danger: #dc2626;
+    --danger-light: #fef2f2;
+    --warn: #d97706;
+    --warn-light: #fffbeb;
+    --radius: 10px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans KR', 'Noto Sans JP', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 16px;
+  }
+
+  .app { max-width: 720px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .header-title { font-size: 17px; font-weight: 700; }
+  .header-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+  .reset-btn {
+    padding: 7px 14px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .reset-btn:hover { background: var(--border); }
+
+  /* Stats */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .stat {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 10px 6px;
+    text-align: center;
+  }
+  .stat-val { font-size: 20px; font-weight: 700; }
+  .stat-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+  .ok { color: var(--success); }
+  .ng { color: var(--danger); }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .tab {
+    padding: 6px 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    font-size: 12px;
+    cursor: pointer;
+    font-family: inherit;
+    color: var(--muted);
+    transition: all 0.15s;
+  }
+  .tab:hover { border-color: var(--accent); color: var(--accent); }
+  .tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* Progress */
+  .prog-wrap { margin-bottom: 10px; }
+  .prog-bar { height: 4px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .prog-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.3s; }
+  .prog-text { font-size: 11px; color: var(--muted); text-align: right; margin-top: 4px; }
+
+  /* Question dots */
+  .qdots {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-bottom: 12px;
+    padding: 12px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+  }
+  .qdot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid var(--border);
+    font-size: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    color: var(--muted);
+    transition: all 0.15s;
+    font-weight: 500;
+  }
+  .qdot:hover { border-color: var(--accent); }
+  .qdot.cur { border-color: var(--accent); color: var(--accent); background: var(--accent-light); font-weight: 700; }
+  .qdot.dok { background: var(--success-light); border-color: var(--success); color: var(--success); }
+  .qdot.dng { background: var(--danger-light); border-color: var(--danger); color: var(--danger); }
+  .qdot.dsh { background: var(--warn-light); border-color: var(--warn); color: var(--warn); }
+
+  /* Card */
+  .qcard {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 12px;
+  }
+  .qmeta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .qnum { font-size: 13px; color: var(--muted); }
+  .qbadge {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .badge-s { background: var(--accent-light); color: var(--accent); }
+  .badge-sh { background: var(--warn-light); color: var(--warn); }
+  .cat-badge {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    background: var(--bg);
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .qtext { font-size: 15px; font-weight: 500; line-height: 1.7; margin-bottom: 16px; }
+
+  /* Choices */
+  .choices { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+  .choice {
+    padding: 11px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.5;
+    transition: all 0.15s;
+    background: var(--card);
+    font-family: inherit;
+    text-align: left;
+    color: var(--text);
+  }
+  .choice:hover:not(:disabled) { border-color: var(--accent); background: var(--accent-light); }
+  .choice.correct { background: var(--success-light); border-color: var(--success); color: var(--success); }
+  .choice.wrong { background: var(--danger-light); border-color: var(--danger); color: var(--danger); }
+
+  /* Explanation */
+  .explanation {
+    background: #f8f8f5;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 13px;
+    line-height: 1.8;
+    color: var(--text);
+    display: none;
+  }
+  .explanation.show { display: block; }
+  .exp-ans { font-weight: 700; color: var(--accent); margin-bottom: 6px; font-size: 14px; }
+  .exp-jp { color: #333; }
+  .exp-point {
+    margin-top: 8px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
+    font-size: 12px;
+  }
+
+  /* Short answer */
+  .sinput {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    background: var(--card);
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .sinput:focus { outline: none; border-color: var(--accent); }
+  .sinput:disabled { background: var(--bg); color: var(--muted); }
+  .sbtn {
+    padding: 8px 16px;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .sbtn:disabled { background: var(--border); color: var(--muted); cursor: not-allowed; }
+  .ans-reveal {
+    margin-top: 8px;
+    padding: 10px 14px;
+    background: var(--warn-light);
+    border: 1px solid var(--warn);
+    border-radius: 8px;
+    font-size: 13px;
+    color: var(--warn);
+    display: none;
+  }
+  .ans-reveal.show { display: block; }
+
+  /* Nav */
+  .nav {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .nav-btn {
+    padding: 9px 20px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card);
+    font-size: 14px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: all 0.15s;
+  }
+  .nav-btn:hover { background: var(--bg); }
+  .nav-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .nav-btn.primary:hover { opacity: 0.9; }
+
+  @media (max-width: 480px) {
+    .stats { grid-template-columns: repeat(3, 1fr); }
+    .stat-val { font-size: 18px; }
+    .qtext { font-size: 14px; }
+    .choice { font-size: 13px; padding: 10px 12px; }
+    .header-title { font-size: 15px; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div>
+      <div class="header-title">마케팅 예상문제집</div>
+      <div class="header-sub">연세대학교 경영대학 · 총 <span id="total-cnt">0</span>문항</div>
+    </div>
+    <button class="reset-btn" onclick="resetAll()">↺ 처음부터</button>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="stat-val" id="st-done">0</div><div class="stat-lbl">풀었음</div></div>
+    <div class="stat"><div class="stat-val ok" id="st-ok">0</div><div class="stat-lbl">정답</div></div>
+    <div class="stat"><div class="stat-val ng" id="st-ng">0</div><div class="stat-lbl">오답</div></div>
+    <div class="stat"><div class="stat-val" id="st-pct">0%</div><div class="stat-lbl">정답률</div></div>
+    <div class="stat"><div class="stat-val" id="st-rem">0</div><div class="stat-lbl">남은문제</div></div>
+  </div>
+
+  <div class="tabs" id="tab-row"></div>
+
+  <div class="prog-wrap">
+    <div class="prog-bar"><div class="prog-fill" id="pfill" style="width:0%"></div></div>
+    <div class="prog-text" id="prog-text">0 / 0</div>
+  </div>
+
+  <div class="qdots" id="qdots"></div>
+  <div id="quiz-area"></div>
+
+  <div class="nav">
+    <button class="nav-btn" onclick="prevQ()">← 이전</button>
+    <button class="nav-btn" onclick="skipUnanswered()">미답으로 →</button>
+    <button class="nav-btn primary" onclick="nextQ()">다음 →</button>
+  </div>
+</div>
+
+<script>
+const CATS = ["마케팅 기본개념","시장환경·뉴노멀","SWOT 분석","STP 전략","4P·마케팅믹스","마케팅 패러다임","고객가치·만족","포지셔닝·차별화","환경분석","단답형"];
+
+const Q = [
+  // ── 0. 마케팅 기본개념 ──
+  {c:0,t:"s",q:"다음 중 AMA(2017)의 마케팅 정의에서 강조하는 핵심 개념이 아닌 것은?",ch:["고객에게 가치 있는 offerings을 창출하는 과정","파트너 및 사회를 위한 가치 교환","기업의 내부 생산효율을 극대화하는 것","고객·클라이언트를 위한 커뮤니케이션과 전달"],a:2,
+    e:"【正解：3番】AMAのマーケティング定義は「価値の創造・伝達・提供・交換のプロセス」に焦点を当てています。内部の生産効率はマーケティングの定義の核心ではありません。マーケティングはあくまで顧客・社会への価値提供が目的です。",
+    p:"💡 AMA定義のキーワード：creating / communicating / delivering / exchanging / value"},
+  {c:0,t:"s",q:"마케팅의 본질에 가장 가까운 설명은?",ch:["제품을 대량 생산하여 낮은 가격에 판매하는 것","광고를 통해 브랜드 인지도를 높이는 것","고객이 원하는 가치를 창출하여 시장을 만들어내는 것","기존 고객보다 신규 고객 확보에 집중하는 것"],a:2,
+    e:"【正解：3番】マーケティングの本質は「市場創出」です。顧客が求める価値を創造し提供することで、新たな市場を生み出すことが核心です。広告や大量生産は手段であり、本質ではありません。",
+    p:"💡 マーケティングの本質＝市場創出（시장창출）。顧客価値の創造が出発点。"},
+  {c:0,t:"s",q:"소비자 니즈와 원츠를 충족시키기 위해 기업이 제공하는 제품·서비스·정보·경험의 조합을 현대 마케팅에서는 무엇이라 부르는가?",ch:["Positioning","Value Proposition","Marketing Mix","Offering"],a:3,
+    e:"【正解：4番】Offering（オファリング）とは、顧客ニーズを満たすために企業が提供する製品・サービス・情報・経験のすべての組み合わせです。単なる「製品」より広い概念です。",
+    p:"💡 Offering＝製品＋サービス＋情報＋経験。Value Propositionは「提供価値の約束」でOfferingとは異なる。"},
+  {c:0,t:"s",q:"소비자가 특정 제품을 구매할 때 자신에게 가장 큰 ________을(를) 줄 것이라고 믿는 제품을 선택한다.",ch:["Brand Image","Market Share","Feature","Value"],a:3,
+    e:"【正解：4番】消費者は自分に最大のValue（価値）を与えてくれると信じる製品を購入します。Valueは価格以上の概念で、機能的・心理的ベネフィットから決まります。",
+    p:"💡 Value（가치）の決定：消費者ごとに異なる。ベネフィット÷コストで判断される。"},
+  {c:0,t:"s",q:"마스크를 사용하다가 색상이 다양했으면 좋겠다는 생각이 들었다. 이는 다음 중 어디에 해당하는가?",ch:["Value","Unrealized Need","Feature","Want"],a:3,
+    e:"【正解：4番】Want（욕구）とは、ニーズが特定の形として具体化されたものです。「もっとカラフルなマスクが欲しい」という具体的な欲望はWantです。NeedはWantより根本的な欲求（例：呼吸を守りたい）。",
+    p:"💡 Need→Want→Demand の順に具体化。Demandは購買力を伴ったWant。"},
+  {c:0,t:"s",q:"마케팅의 Key Concepts 중 '경쟁사보다 더 효과적이고 효율적으로 운영한다'는 내용과 가장 관련 있는 것은?",ch:["고객 니즈와 원츠의 이해","고객 만족과 충성도를 통한 가치 창출","경쟁사보다 효과적·효율적으로 운영","조직의 가치 증대"],a:2,
+    e:"【正解：3番】マーケティングのKey Concepts（4つ）の3番目：「競合他社より効果的・効率的に運営する」。効果的(Effective)＝正しいことをする、効率的(Efficient)＝正しくやる、の両方が必要です。",
+    p:"💡 4つのKey Concepts：①ニーズ理解 ②価値創造 ③競合より効果的・効率的 ④組織価値増大"},
+  {c:0,t:"s",q:"다음 중 '판매개념(Sales Concept)'에 해당하는 설명은?",ch:["시장에서 소비자 필요를 파악하고 통합적 마케팅으로 고객만족으로 이윤 추구","공장에서 출발하여 제품을 만들고 판매·촉진을 통해 이윤 추구","고객 가치를 최우선으로 하는 경영 철학","쌍방향 커뮤니케이션으로 고객과 관계 형성"],a:1,
+    e:"【正解：2番】販売概念（売り込み志向）：工場→製品→販売・促進→利益。「作ったものを売る」考え方です。市場志向概念とは逆の流れで、顧客ニーズより自社製品を優先します。",
+    p:"💡 販売概念 vs 市場志向概念：出発点が「工場（製品）」か「市場（顧客）」かの違い。"},
+  {c:0,t:"s",q:"'시장지향적 개념'의 출발점으로 가장 적합한 것은?",ch:["공장(Factory)","제품(Product)","시장(Market)","판매원(Salesperson)"],a:2,
+    e:"【正解：3番】市場志向概念の出発点は「市場（Market）」。市場→消費者ニーズ把握→統合マーケティング→顧客満足→利益という流れです。販売概念（工場→製品→売る）とは逆です。",
+    p:"💡 市場志向概念の流れ：시장 → 소비자 필요 파악 → 통합 마케팅 → 이윤"},
+  {c:0,t:"s",q:"아무리 기발한 상품도 쓰려는 이가 없으면 쓰레기나 다름없다는 표현이 강조하는 마케팅 개념은?",ch:["시장 창출의 중요성","가격 경쟁력","생산 효율화","광고의 필요성"],a:0,
+    e:"【正解：1番】どんなに優れた製品でも、使う人がいなければ無意味。これはマーケティングの本質「市場創出」の重要性を示しています。市場（顧客）を作らなければ製品の価値はゼロです。",
+    p:"💡 マーケティングの本質：製品を作ること＞市場を作ること。顧客が存在して初めて価値が生まれる。"},
+  {c:0,t:"s",q:"마케팅 프로세스(5단계)의 순서로 올바른 것은?",ch:["시장 이해 → STP → 4P → 관계구축 → 가치포착","4P → STP → 시장이해 → 관계구축 → 가치포착","STP → 시장이해 → 4P → 가치포착 → 관계구축","시장이해 → 4P → STP → 가치포착 → 관계구축"],a:0,
+    e:"【正解：1番】マーケティング5段階プロセス：①市場理解（顧客ニーズ把握）→②STP戦略設計→③4Pプログラム構築→④関係構築（顧客感動）→⑤価値獲得（利益・顧客エクイティ）",
+    p:"💡 試験頻出！順序を暗記：理解→設計→構築→関係→獲得"},
+  {c:0,t:"s",q:"Value Chain에서 고객가치(Customer Value)는 최종적으로 무엇으로 이어지는가?",ch:["시장 점유율","주주가치(Shareholder Value)","제품 다양성","판매량 증가"],a:1,
+    e:"【正解：2番】Value Chain（価値連鎖）：顧客価値→顧客満足→顧客行動→市場成果→株主価値(Shareholder Value)。マーケティングは最終的に企業の財務的価値向上につながります。",
+    p:"💡 Value Chain順序：Customer Value→Satisfaction→Behavior→Market Performance→Shareholder Value"},
+  {c:0,t:"s",q:"스티브 잡스가 '젊은이들의 삶을 몸소 체험하고 나서야 성공의 열쇠를 찾게 되었다'는 말이 강조하는 마케팅 개념은?",ch:["가격 전략","Customer Orientation(고객 지향성)","대량 생산","공급망 관리"],a:1,
+    e:"【正解：2番】スティーブ・ジョブズがiPod・iTunesで成功したのはCustomer Orientation（顧客志向）の実践があったから。顧客のライフスタイルを自ら体験することで真のニーズを理解しました。",
+    p:"💡 Customer Orientation＝顧客の視点に立つこと。「顧客が欲しいもの」を「顧客として体験」して見つける。"},
+  {c:0,t:"s",q:"비영리단체가 마케팅 프로그램을 시행하려는 이유가 아닌 것은?",ch:["기부자의 기대를 충족시키기 위하여","비영리단체간의 경쟁에 대비하기 위하여","소속단체의 이익 실현을 위하여","그들의 이미지 증진을 위하여"],a:2,
+    e:"【正解：3番】非営利団体の目的は利益実現ではありません。非営利団体がマーケティングを行う理由：①寄付者の期待に応える②他の非営利団体との競争に備える③イメージ向上。利益追求は非営利の概念と矛盾します。",
+    p:"💡 非営利団体もマーケティングが必要：競争・イメージ・支持者満足のため。"},
+  {c:0,t:"s",q:"Dynamics of Customer Needs 모델에서 소비자 욕구가 발전하는 단계의 올바른 방향은?",ch:["Latent Needs→Wants→Demands→Delights","Demands→Wants→Latent Needs→Delights","Delights→Demands→Wants→Latent Needs","Wants→Latent Needs→Demands→Delights"],a:0,
+    e:"【正解：1番】顧客ニーズのダイナミクス：Latent Needs（潜在ニーズ）→Wants（具体的欲求）→Demands（購買力のある需要）→Delights（期待を超えた感動）。イノベーションは潜在ニーズの発見から始まります。",
+    p:"💡 新製品開発時は「Latent Needs（잠재 니즈）」に注目する。"},
+  {c:0,t:"s",q:"마케팅 오퍼링(Marketing Offering)에 포함될 수 있는 것은?",ch:["제품만 포함","서비스만 포함","제품·서비스·정보·경험 모두 포함","유형제품만 포함"],a:2,
+    e:"【正解：3番】Marketing Offeringは製品・サービス・情報・経験のすべての組み合わせです。現代マーケティングでは有形の製品だけでなく、無形のサービスや経験まで含む広い概念として定義されます。",
+    p:"💡 Offering＝製品+サービス+情報+経験。スターバックスの「第3の空間」はOfferingの経験部分。"},
+
+  // ── 1. 시장환경·뉴노멀 ──
+  {c:1,t:"s",q:"다음 중 '뉴노멀 시장'에 대한 설명으로 적합하지 않은 것은?",ch:["시장환경은 급변하고 소비자의 선택의 폭이 확대되고 있다","기업과 소비자들은 고성장의 시장상황을 맞이하고 있다","소비자의 행동은 점점 smart하고 분석적으로 변하고 있다","소비자는 개인취향에 근거한 까탈스러운 구매를 하는 경향이 있다"],a:1,
+    e:"【正解：2番】ニューノーマル市場の特徴は「低成長」です。「高成長」はニューノーマルの特性ではありません。ニューノーマルでは：①市場環境が急変②消費者選択肢の拡大③スマートな消費行動④低成長 が特徴です。",
+    p:"💡 ニューノーマル＝低成長・消費者主権・スマート消費。変化しない企業は「生存」の危機。"},
+  {c:1,t:"s",q:"영국 이코노미스트지가 명명한 '포노 사피엔스'의 정확한 의미는?",ch:["디지털 기기 없이도 살 수 있는 세대","스마트폰 없이 생각하거나 생활하는 것을 힘들어하는 세대","인터넷을 처음 경험한 세대","소셜미디어를 주로 사용하는 세대"],a:1,
+    e:"【正解：2番】Phono Sapiens（フォノ・サピエンス）：Homo Sapiens（知恵ある人間）をもじった造語。スマートフォンなしでは考えることも生活することも難しい世代を指します。英エコノミスト誌が「知恵ある電話機」と命名。",
+    p:"💡 Phono Sapiens＝스마트폰 없이 살기 힘든 세대。これが「超連結社会（초연결 사회）」の新人類。"},
+  {c:1,t:"s",q:"신시장의 특성에 해당하지 않는 것은?",ch:["플랫폼 기업의 확산","사회연결망의 광범위한 사용","글로벌 제조기업과 대중매체의 영향력 증가","소비자주도권 시장으로의 이동"],a:2,
+    e:"【正解：3番】グローバル製造企業と大衆メディアの影響力は「旧市場」の特性です。新市場の特性：①プラットフォーム企業の拡散②SNSの広範な使用③消費者主権の市場。旧市場から新市場へのシフトが起きています。",
+    p:"💡 旧市場：製造企業+大衆広告 → 新市場：プラットフォーム+SNS+消費者主権"},
+  {c:1,t:"s",q:"Jeremy Rifkin의 '소유의 종말'이 시사하는 비즈니스 모형 변화는?",ch:["'판매'에서 '구독'으로","'소유'에서 '사용'으로","'제조'에서 '서비스'로","'오프라인'에서 '온라인'으로"],a:1,
+    e:"【正解：2番】リフキンの「所有の終焉（Age of Access）」：「使用が所有を支配する」が核心。アマゾン（書籍の使用）、Airbnb（宿泊施設の使用）、ボーイング（知識・部品の使用）が代表例。所有せず使用する時代へ。",
+    p:"💡 '소유→사용'の具体例：Amazon・Airbnb・Boeing。サブスクリプション経済の理論的背景。"},
+  {c:1,t:"s",q:"스타벅스가 '제3의 공간'을 창출하여 성공했다고 할 때, 이것이 의미하는 마케팅 전략은?",ch:["가격 경쟁력 확보","고객 경험 가치 제공","대량 생산 효율화","공격적인 광고"],a:1,
+    e:"【正解：2番】スターバックスはコーヒーの品質だけでなく「家でも職場でもない第3の空間（경험）」を提供。これは顧客経験価値（Customer Experience Value）の典型例。「Satisfying needs in superior fashion」がスタバのスローガン。",
+    p:"💡 제3의 공간 = 경험 가치 제공。物を売るのではなく「体験」を売る現代マーケティングの代表例。"},
+  {c:1,t:"s",q:"시장의 혁명적 변화 중 '유튜브와 1인 미디어'가 촉발한 혁명은?",ch:["금융혁명","유통혁명","미디어 혁명","소비자행동 혁명"],a:2,
+    e:"【正解：3番】市場の革命的変化4つ：スマートフォンバンキング・フィンテック→金融革命、モバイルショッピング→流通革命、YouTube・1人メディア→メディア革命、コロナ→消費者行動革命。それぞれ対応させて覚えましょう。",
+    p:"💡 4つの革命：금융혁명/유통혁명/미디어혁명/소비자행동혁명 をセットで暗記。"},
+  {c:1,t:"s",q:"초연결 사회에서 '사물과 사물'의 연결이 촉발하는 혁명은?",ch:["인간혁명","사물혁명","공간혁명","미디어혁명"],a:2,
+    e:"【正解：3番】超連結社会の3つの革命：人間↔人間（인간혁명）、人間↔モノ（사물혁명）、モノ↔モノ（공간혁명）。2018年には地球上のモノの数が人の数を超え、60億以上のモノが互いに話しかける社会に。",
+    p:"💡 IoTの3連結：인간-인간/사물-인간/사물-사물 → 각각 어떤 혁명인지 暗記。"},
+  {c:1,t:"s",q:"'분키쓰(Bunkitsu)'가 제공하는 핵심 고객 가치는?",ch:["저렴한 가격으로 많은 책을 구매할 수 있는 기회","책을 고르는 시간 자체의 가치와 경험","빠른 도서 검색 서비스","다양한 신간 도서 큐레이션"],a:1,
+    e:"【正解：2番】分季쓰（Bunkitsu）のコンセプト：「本を選ぶ時間自体に価値がある」。入場料を払って自由に読める、コーヒー無料、検索台なし。これは「経験価値（Experience Value）」を提供するビジネスモデルの典型例。",
+    p:"💡 分季쓰のポイント：製品（本）を売るのではなく、「選ぶ体験」を売る。Customer Value の新しい形。"},
+  {c:1,t:"s",q:"'브랜드 파워와 대중광고 중심 시장에서 소비자주도권 시장으로의 변화'를 설명하는 개념은?",ch:["기존시장에서 신시장으로의 전환","대량 생산 체제의 강화","가격 경쟁의 심화","유통망의 단순화"],a:0,
+    e:"【正解：1番】旧市場（기존시장）：グローバル製造企業+大衆メディアの力が中心。新市場（신시장）：プラットフォーム企業+SNSによる自発的拡散+消費者主権。この転換がマーケティングパラダイムの変化の核心。",
+    p:"💡 旧市場→新市場：ブランドパワー・大衆広告 → プラットフォーム・消費者主権"},
+  {c:1,t:"s",q:"AI가 일상을 바꾸는 맥락에서 '사람이 해야 할 역할'로 가장 적합한 것은?",ch:["단순 반복 업무 수행","방대한 데이터 처리","창의적이고 혁신적인 생각","24시간 연속 업무 처리"],a:2,
+    e:"【正解：3番】AIは反復作業・大量データ処理が得意。人間はAIに任せることができない「창의적이고 혁신적인 생각（創造的・革新的な思考）」に時間を使うべき。AI時代の人間の役割は創造性。",
+    p:"💡 AI vs 人間：AI＝반복・데이터処理、人間＝창의적 생각。マーケティングでも創造的な顧客価値創出が人の役割。"},
+  {c:1,t:"s",q:"뉴노멀 시장에서 변화하지 않는 기업이 직면하게 되는 가장 심각한 문제는?",ch:["매출 성장 둔화","생존의 문제","고객 불만 증가","직원 이직률 상승"],a:1,
+    e:"【正解：2番】강의안 원문：「변화하지 않는 기업은 생존의 문제를 고민해야 하는 시기가 오고 있다」。ニューノーマル市場での変化の停滞は、単なる売上減少ではなく企業の存続そのものを脅かします。",
+    p:"💡 ニューノーマルの最大メッセージ：変化しない企業の末路は「생존의 문제（存続危機）」。"},
+  {c:1,t:"s",q:"'Story of Chelsea'가 채택한 마케팅 전략의 핵심은?",ch:["최저가 전략","스토리 기반 테마 편집숍 운영","대규모 할인 행사","온라인 전용 판매"],a:1,
+    e:"【正解：2番】Story of Chelsea：料理・健康・旅行などの生活ストーリーでテーマを作り、そのテーマに合った商品を選んで販売するセレクトショップ。「商品とイベントでメッセージを伝える小売メディア（리테일 미디어）」。",
+    p:"💡 Story of Chelsea＝リテールメディア。ストーリー×商品の組み合わせで顧客経験を提供。"},
+
+  // ── 2. SWOT ──
+  {c:2,t:"s",q:"오랜 기간 항공화물업은 저성장이었다. FedEx가 가볍고 중요한 상품을 하루 만에 배달하는 서비스 필요성을 인지한 것은 SWOT 중 무엇인가?",ch:["Strength","Weakness","Threat","Opportunity"],a:3,
+    e:"【正解：4番】FedExが低成長の航空貨物業界で「翌日配達ニーズ」を発見したのは外部環境の機会（Opportunity）です。SWOT：Opportunity（機会）とThreat（脅威）は外部環境から、Strength・Weaknessは内部から。",
+    p:"💡 O（機会）＝外部環境のポジティブ要因。S・W＝内部、O・T＝外部。"},
+  {c:2,t:"s",q:"시장기회분석(MOA)의 결과물로 등장하는 분석 도구는?",ch:["4P 전략","포지셔닝 맵","SWOT 분석","고객생애가치"],a:2,
+    e:"【正解：3番】MOA（市場機会分析）の結果として導き出されるのがSWOT分析です。市場環境を分析し、外部の機会・脅威と内部の強み・弱みを整理するフレームワークです。",
+    p:"💡 MOA→SWOT分析→マーケティング戦略立案 の流れを覚える。"},
+  {c:2,t:"s",q:"SWOT에서 '내부 강점 + 외부 위협' 상황에서 취해야 할 전략은?",ch:["SO 전략(공격적 성장)","ST 전략(다각화·방어)","WO 전략(국면전환)","WT 전략(방어·철수)"],a:1,
+    e:"【正解：2番】SWOT戦略マトリクス：SO（強み×機会）＝攻撃的成長、ST（強み×脅威）＝多角化・防御、WO（弱み×機会）＝局面転換、WT（弱み×脅威）＝防御・撤退。STは強みで脅威をかわす戦略。",
+    p:"💡 4つのSWOT戦略：SO/ST/WO/WTをマトリクスで暗記。"},
+  {c:2,t:"s",q:"다음 중 거시환경(Macro-environment)에 해당하지 않는 것은?",ch:["인구통계적 변화","기술적 혁신","경쟁사의 가격 인하","정치·법적 규제 변화"],a:2,
+    e:"【正解：3番】競合他社の価格引き下げはMicro-environment（미시환경）の要因です。Macro-environment（거시환경）6要素：Demographic・Economic・Natural・Technological・Political・Cultural（DENTPC）。",
+    p:"💡 거시환경 6요소 暗記：인구통계/경제/자연/기술/정치/문화。경쟁사는 미시환경。"},
+  {c:2,t:"s",q:"SWOT에서 'W'(약점)의 예로 가장 적합한 것은?",ch:["신흥시장의 높은 성장률","경쟁사 대비 낮은 브랜드 인지도","소비자 트렌드 변화","규제 완화"],a:1,
+    e:"【正解：2番】Weakness（弱み）は内部環境の不利な要因。競合他社より低いブランド認知度は自社内部の弱点です。成長率・トレンド変化・規制変化は外部環境（OまたはT）の要因。",
+    p:"💡 内部：S（강점）・W（약점）/ 外部：O（기회）・T（위협）。混同しないように。"},
+  {c:2,t:"s",q:"이마트가 홈페이지를 통해 제품 판매 결정 시 supplier가 반대한 것은 어떤 환경 분석 부족인가?",ch:["Macro-environment","Economic environment","Micro-environment","Political environment"],a:2,
+    e:"【正解：3番】供給者（Supplier）はMicro-environment（미시환경）の構成要素です。イーマートがサプライヤーの反応を予測できなかったのはMicro-environment分析の不足。ミクロ環境：自社・供給者・中間業者・顧客・競合・公衆。",
+    p:"💡 Micro-environment構成：회사/공급자/중간상/고객/경쟁자/공중 の6要素。"},
+  {c:2,t:"s",q:"Airb&b가 소비자들의 숙박업소 선택 기준 변화를 연구하여 공유서비스 모형을 만든 것은 어떤 거시환경 변수 연구에 기인하는가?",ch:["Political forces","Natural forces","Economic forces","Demographic forces"],a:2,
+    e:"【正解：3番】消費者の行動変化・消費トレンドはEconomic forces（경제적 힘）に該当します。Airbnbは消費者の宿泊選択基準の変化（経済的行動パターン）を研究し、シェアリングサービスを開発しました。",
+    p:"💡 Economic forces＝소득/소비 패턴/소비자 행동 변화。Airbnbは消費者行動の経済的変化を捉えた。"},
+  {c:2,t:"s",q:"다음 중 미시환경(Micro-environment)의 구성 요소가 아닌 것은?",ch:["Suppliers","Marketing intermediaries","Cultural forces","Competitors"],a:2,
+    e:"【正解：3番】Cultural forces（文化的힘）はMacro-environment（거시환경）の要素です。Micro-environmentの6要素：自社（The company）・供給者・マーケティング仲介業者・顧客・競合者・公衆（Publics）。",
+    p:"💡 ミクロ6要素：회사/공급자/중간상/고객/경쟁자/공중。マクロ6要素：DENTPC。"},
+  {c:2,t:"s",q:"SWOT 분석에서 기회(Opportunity)를 발견하는 환경은?",ch:["내부 환경","외부 환경","경쟁사 내부","고객 내부"],a:1,
+    e:"【正解：2番】OpportunityとThreatは外部環境から、StrengthとWeaknessは内部環境から導き出されます。外部環境＝Macro（거시）+ Micro（미시）環境。これはSWOT分析の最も基本的なルールです。",
+    p:"💡 基本ルール：외부→OT（기회・위협）、내부→SW（강점・약점）"},
+  {c:2,t:"s",q:"다음 중 거시환경의 6가지 힘에 포함되지 않는 것은?",ch:["Demographic forces","Economic forces","Supplier forces","Natural forces"],a:2,
+    e:"【正解：3番】거시환경 6要素：인구통계적(D)・경제적(E)・자연적(N)・기술적(T)・정치적(P)・문화적(C)。Supplier（공급자）はMicro-environment（미시환경）の要素です。",
+    p:"💡 거시환경 暗記法：DENTPC（Demographic/Economic/Natural/Technological/Political/Cultural）"},
+
+  // ── 3. STP ──
+  {c:3,t:"s",q:"마케팅전략 프로세스에서 STP 전략은 다음 중 어느 단계에 해당하는가?",ch:["Understand the marketplace","Construct a marketing program","Create a customer value and relationship","Design a customer-driven marketing strategy"],a:3,
+    e:"【正解：4番】STP戦略は「顧客主導のマーケティング戦略を設計する（Design a customer-driven marketing strategy）」段階の核心です。市場を理解した後、誰に・どんな価値を提供するかを決める重要な段階。",
+    p:"💡 5段階中の第2段階：①市場理解→②STP設計→③4P構築→④関係→⑤価値獲得"},
+  {c:3,t:"s",q:"L'Oreal이 다양한 색상의 남성 염색약을 출시한 것은 어떤 segmentation 전략인가?",ch:["Demographic and behavioral","Psychographic","Values, life-style, and personality","Demographic and geographic"],a:2,
+    e:"【正解：3番】スタイル・外見を追求するライフスタイルに基づくセグメンテーション＝Values, life-style, and personality。単なる人口統計（年齢・性別）ではなく、「なぜ染めるのか」という価値観・ライフスタイルで分類。",
+    p:"💡 セグメンテーション基準：Geographic/Demographic/Psychographic/Behavioristic/Benefit。"},
+  {c:3,t:"s",q:"표적시장의 크기와 접근용이성을 파악하려면 반드시 포함해야 할 세분화 요소는?",ch:["Psychographic characteristics","Demographic characteristics","Geographic characteristics","Value characteristics"],a:2,
+    e:"【正解：3番】Geographic（地理的）特性は、ターゲット市場の規模と到達可能性（접근용이성）を把握するために必須。どの地域の何人の顧客にどうアプローチできるかを把握できる。",
+    p:"💡 市場セグメントの評価基準：規模・成長性・収益性・アクセス可能性（접근용이성）。"},
+  {c:3,t:"s",q:"Levi's가 'Levi's Strauss'라는 상품명과 청바지시장 이미지를 연결하여 높은 성장을 기록한 전략은?",ch:["Marketing mix","Product development","Targeting","Positioning"],a:3,
+    e:"【正解：4番】Positioning（포지셔닝）：ブランド名とカテゴリーイメージを消費者の心に結びつける戦略。リーバイスはジーンズ市場のリーダーとしてのポジションを確立し高成長を実現。",
+    p:"💡 Positioning＝消費者の心の中での位置づけ。STPのP＝競合比較での差別的ポジション。"},
+  {c:3,t:"s",q:"메리어트호텔그룹이 각 브랜드를 고객에게 커뮤니케이션하기 위해 명확하게 정의하는 것은?",ch:["Product mix","Consumer insight","Brand group","Positioning Statement"],a:3,
+    e:"【正解：4番】Positioning Statement（포지셔닝 문장）：「To [타겟], [브랜드] is the [컨셉] that [차별점]」の形式。マリオットは各ブランドのポジションを明確に定義し、顧客に伝えています。",
+    p:"💡 Positioning Statement形式：To(타겟) our(브랜드) is(컨셉) that(POD/차별점)"},
+  {c:3,t:"s",q:"세분화된 여러 시장을 표적으로 하여 각각 다른 offer를 사용하는 마케팅 전략은?",ch:["Undifferentiated marketing","Concentrated marketing","Micromarketing","Differentiated marketing"],a:3,
+    e:"【正解：4番】Differentiated marketing（차별화된 마케팅）：複数のセグメントを対象に、それぞれ異なる製品・マーケティングミックスを提供。GAPが例として挙げられる。大企業がよく採用するアプローチ。",
+    p:"💡 4つのターゲティング戦略：Mass(무차별)/Differentiated(차별화)/Concentrated(집중)/Micro"},
+  {c:3,t:"s",q:"Segmentation의 목적으로 가장 올바른 것은?",ch:["표적시장의 수익성 평가","경쟁사와의 차별점 설정","고객 특성을 이해하고 파악하는 것","가격 전략 수립"],a:2,
+    e:"【正解：3番】Segmentationの目的：顧客特性を理解・把握すること（identify & understand customer characteristics）。収益性評価はTargeting、差別点設定はPositioningの目的です。",
+    p:"💡 STPの目的：S＝顧客理解、T＝セグメント選択、P＝ポジション確立。混同注意。"},
+  {c:3,t:"s",q:"Target Marketing의 설명으로 가장 올바른 것은?",ch:["모든 고객을 동일하게 대우하는 전략","각 세분시장의 매력도를 평가하고 진입할 세분시장을 선택하는 과정","경쟁사 대비 긍정적 이미지를 형성하는 것","고객과의 장기적 관계를 구축하는 것"],a:1,
+    e:"【正解：2番】Target Marketing（표적시장 선정）：各セグメントの魅力度を評価し、進入するセグメントを選択するプロセス。「誰に売るか」を決める重要なステップ。",
+    p:"💡 Targeting評価基準：セグメントの規模・成長性・収益性・競合状況・自社の適合性。"},
+  {c:3,t:"s",q:"BMW 선호도 조사에서 좋은 이유를 1개만 적을 때보다 10개를 적을 때 선호도가 낮아진다. 이것이 시사하는 포지셔닝 전략은?",ch:["최대한 많은 속성을 강조해야 한다","한두 가지 핵심 속성에 집중하는 것이 더 효과적이다","부정적 속성도 함께 강조해야 한다","경쟁사의 속성을 그대로 따라야 한다"],a:1,
+    e:"【正解：2番】消費者はブランドについてあまり記憶しない。「過ぎたるは及ばざるが如し（과유불급）」。良い理由を1つ→選好度5.8、10個→4.2。USP（一つの核心ベネフィット）に集中する方が効果的。",
+    p:"💡 BMW研究（Wanke,Bohner,Jurkowitsch 1997）：속성을 많이 전달할수록 오히려 역효과。"},
+  {c:3,t:"s",q:"Geodemographic segmentation에 대한 설명으로 올바른 것은?",ch:["지리적 요소만 사용하는 세분화","인구통계적 요소만 사용하는 세분화","지리적+인구통계적 요소를 결합한 세분화","심리적 요소만 사용하는 세분화"],a:2,
+    e:"【正解：3番】Geodemographic segmentation：地理的要素＋人口統計的要素を組み合わせたセグメンテーション。単一変数より複数のベースを組み合わせることで、より精緻なターゲット市場を定義できます。",
+    p:"💡 セグメンテーションは複数の基準を組み合わせるほど精度が上がる。Geodemographic＝地理+人口統計。"},
+  {c:3,t:"s",q:"Value Proposition에 대한 설명으로 올바른 것은?",ch:["기업의 내부 생산 목표","소비자 니즈 충족을 위해 기업이 약속하는 혜택과 가치의 집합","경쟁사와의 가격 비교","판매원의 판매 목표"],a:1,
+    e:"【正解：2番】Value Proposition（가치 제안）：消費者のニーズを満たすために企業が約束する便益と価値の集合。ブランドの差別化とポジショニングを規定します。「なぜこのブランドを選ぶべきか」の答え。",
+    p:"💡 Value Proposition＝差別化の約束。Positioning StatementとValue Propositionは密接に関連。"},
+  {c:3,t:"s",q:"Domino's(피자)의 Value Proposition으로 가장 적합한 것은?",ch:["가장 저렴한 피자를 제공","최고급 재료로 만든 최고 품질의 피자","30분 이내 배달되는 적당한 품질의 피자","고객이 직접 만드는 커스터마이징 피자"],a:2,
+    e:"【正解：3番】Domino's：Convenience-minded pizza loversをターゲットに、「Delivery speed & good quality」が便益、15%プレミアムの価格設定。Value Proposition＝30分以内届く、適切な品質・価格のピザ。",
+    p:"💡 Perdue/Volvo/Domino'sの3事例はValue Proposition표로 覚えておく。"},
+  {c:3,t:"s",q:"포지셔닝 문장(Positioning Statement)의 형식에서 가장 중요한 마지막 요소는?",ch:["경쟁사보다 저렴한 가격","point-of-difference（차별점）","가장 많은 제품 보유","가장 넓은 유통망"],a:1,
+    e:"【正解：2番】Positioning Statement形式：To [타겟] our [브랜드] is the [컨셉] that [point-of-difference]。最後のPOD（差別点）が最も重要で、「なぜ競合ではなく当社なのか」を明確にします。",
+    p:"💡 Mountain Dewの例：To(young active consumers), Mountain Dew is (soft drink) that (highest caffeine)。"},
+  {c:3,t:"s",q:"'특정 카테고리의 대표가 되는 것'이 중요한 이유와 가장 관련 있는 브랜드 전략은?",ch:["Mass marketing","USP(Unique Selling Proposition)","Geodemographic segmentation","Market penetration"],a:1,
+    e:"【正解：2番】FedEx（配達）、Google（検索）、Scotch（テープ）、Apple（革新）などはそのカテゴリの代名詞。これがUSP（独自販売提案）戦略の究極の成果。1つの核心ベネフィットに集中した結果です。",
+    p:"💡 カテゴリー代表になること＝USP戦略の目標。Fedex/Google/Apple/Xerox が교수님の例示。"},
+  {c:3,t:"s",q:"다음 중 세분시장 전략이 아닌 것은?",ch:["Undifferentiated(mass) marketing","Differentiated(segmented) marketing","Concentrated(niche) marketing","SWOT 분석"],a:3,
+    e:"【正解：4番】セグメンテーション後のターゲティング戦略は4種類：①非差別化（mass）②差別化（segmented）③集中（niche）④マイクロマーケティング（local/individual）。SWOT分析は環境分析ツールであり、ターゲティング戦略ではありません。",
+    p:"💡 4つのターゲティング戦略：무차별/차별화/집중/마이크로 を区別する。"},
+
+  // ── 4. 4P ──
+  {c:4,t:"s",q:"Marketing mix에 관한 설명으로 올바른 것은?",ch:["마케팅 자원의 활용에 관한 정의를 하여준다","여러 개의 세분시장을 공략하는 방법으로 사용된다","표적세분시장 소비자를 만족시키기 위한 4가지 기본 요소로 구성","현재 선택된 시장 외에도 모든 잠재시장을 의미한다"],a:2,
+    e:"【正解：3番】Marketing Mix（マーケティングミックス）：ターゲット市場の消費者を満足させるためにブレンドする、企業がコントロールできる戦術的ツールの集合。Product・Price・Place・Promotionの4P。",
+    p:"💡 4P = 企業がコントロールできる戦術的ツール。STPの後に4Pを設計する。"},
+  {c:4,t:"s",q:"4P 전략의 'Product'를 소비자 관점의 4C로 전환하면?",ch:["Communication","Customer Cost","Convenience","Customer Solution"],a:3,
+    e:"【正解：4番】4Pを消費者視点4Cに転換：Product→Customer Solution（製品ではなく顧客の問題解決）、Price→Customer Cost、Place→Convenience、Promotion→Communication。売り手視点から買い手視点へ。",
+    p:"💡 4P→4C対応：Product/Price/Place/Promotion＝Solution/Cost/Convenience/Communication"},
+  {c:4,t:"s",q:"4P의 'Promotion'을 4C 관점으로 전환하면?",ch:["Customer Solution","Customer Cost","Convenience","Communication"],a:3,
+    e:"【正解：4番】Promotion（一方向の販売促進）→Communication（双方向コミュニケーション）。現代マーケティングでは企業からの一方的な情報発信ではなく、顧客との双方向の対話が重要になっています。",
+    p:"💡 Promotionは「企業→顧客」の一方向。Communicationは「企業↔顧客」の双方向。"},
+  {c:4,t:"s",q:"4P의 'Price'를 4C 관점으로 전환하면?",ch:["Customer Solution","Customer Cost","Convenience","Communication"],a:1,
+    e:"【正解：2番】Price→Customer Cost：価格だけでなく、顧客が支払う総コスト（時間・労力・心理的コストも含む）の視点。顧客はモノの値段だけでなく「総コスト」で価値を判断します。",
+    p:"💡 Customer Cost＝金銭コスト+時間+労力+心理的コスト。価格より広い概念。"},
+  {c:4,t:"s",q:"4P의 'Place'를 4C 관점으로 전환하면?",ch:["Customer Solution","Customer Cost","Convenience","Communication"],a:2,
+    e:"【正解：3番】Place（流通チャネル）→Convenience（顧客の利便性）。企業の流通網整備の視点から、顧客がいかに便利に購買できるかの視点へ転換。Eコマース・モバイルショッピングの発展がConvenienceを高めた。",
+    p:"💡 4P→4C：Product/Price/Place/Promotion → Solution/Cost/Convenience/Communication"},
+  {c:4,t:"s",q:"롯데호텔이 자주 이용하는 고객에게 무료 숙박 쿠폰, 체크인 우대 등을 제공하는 이 전략은?",ch:["Mass customization","Total quality management","Relationship marketing","Market segmentation"],a:2,
+    e:"【正解：3番】Relationship Marketing（관계 마케팅）：顧客との長期的な絆を築くための戦略。ロッテホテルのサービスプログラムは顧客ロイヤルティを高め、長期的な関係を構築するためのものです。",
+    p:"💡 Relationship Marketing＝고객과의 장기적 유대관계 구축。CRM（顧客関係管理）と密接に関連。"},
+  {c:4,t:"s",q:"마케팅 믹스에서 'Product'에 포함되는 요소가 아닌 것은?",ch:["Brand name","Design","Channels","Packaging"],a:2,
+    e:"【正解：3番】Channels（유통채널）はPlaceの要素です。Product要素：다양성・品質・デザイン・特性・ブランド名・パッケージング・サービス。4Pの要素を混同しないように整理して覚えましょう。",
+    p:"💡 Product要素：variety/quality/design/features/brand name/packaging/services"},
+  {c:4,t:"s",q:"마케팅 믹스에서 'Price'에 포함되는 요소는?",ch:["Advertising","Coverage","Allowances","Logistics"],a:2,
+    e:"【正解：3番】Price要素：정가（List price）・할인（Discounts）・공제（Allowances）・결제기간・신용조건。Advertising＝Promotion、Coverage/Logistics＝Placeの要素。各4Pの構成要素を正確に把握する。",
+    p:"💡 Price要素：list price/discounts/allowances/payment period/credit terms"},
+  {c:4,t:"s",q:"맥도날드가 '우리는 햄버거 비즈니스가 아닌 SHOW 비즈니스'라고 정의한 것은 무엇을 강조하는가?",ch:["가격 경쟁력","맛의 우월성","QSC&V 중심의 고객 경험 제공","전국 유통망 확대"],a:2,
+    e:"【正解：3番】マクドナルドのビジネス定義：「ハンバーガービジネスではなくSHOWビジネス」。QSC（Quality・Service・Cleanliness）& V（Value）を通じた顧客経験の提供が核心。味だけの競争ではなく、体験全体で勝負。",
+    p:"💡 Business Definitionの転換：製品中心→経験・顧客価値中心へ。マクドナルドの例は頻出。"},
+  {c:4,t:"s",q:"게토레이가 '달지 않아야 한다, 흡수가 빨라야 한다'는 광고 후 시장점유율이 7%→33%로 상승했다. 이것이 강조하는 마케팅 개념은?",ch:["가격 전략","품질만으로 충분하다","이미지와 인식의 중요성","유통망 확대"],a:2,
+    e:"【正解：3番】「マーケティングは品質ではなく認識（인식）の戦いだ」。ゲータレードは機能的便益（甘くない・吸収が早い）を訴求し認識を変えることで市場シェアを4.7倍に拡大。品質は必要条件、イメージが十分条件。",
+    p:"💡 品質（필요조건）＋イメージ（충분조건）の両方が必要。品質だけでは不十分。"},
+  {c:4,t:"s",q:"다음 중 Differentiation(차별화)의 기준이 아닌 것은?",ch:["원하는 대로(Customization)","얼마나 빨리(Speed-to-market)","편리한 구매(Location)","경쟁사와 동일한 가격"],a:3,
+    e:"【正解：4番】差別化基準：Customization（カスタマイズ）・Speed-to-market（スピード）・Location（利便性）・Financing（金融）・Combo（組み合わせ）など多次元。「競合と同じ価格」は差別化ではなく同質化。",
+    p:"💡 차별화＝경쟁사와 다른 가치 제공。同じ価格設定は差別化の否定。"},
+  {c:4,t:"s",q:"마케팅 믹스에서 'Promotion'에 포함되지 않는 것은?",ch:["Advertising","Sales promotion","Public relations","Transportation"],a:3,
+    e:"【正解：4番】Transportation（운송）はPlaceの要素です。Promotion4要素：広告（Advertising）・販売促進（Sales promotion）・PR（Public relations）・人的販売（Personal selling）。",
+    p:"💡 Promotion要素：advertising/sales promotion/public relations/personal selling"},
+
+  // ── 5. 마케팅 패러다임 ──
+  {c:5,t:"s",q:"현대 마케팅 패러다임 변화에 대한 설명으로 적합하지 않은 것은?",ch:["소비자의 가치를 실현하는 전략을 중시","시장의 다변화","기업과 소비자의 쌍방향 선택 과정의 다양화","수익창출을 위해 제품중심적인 관점에서 전략을 수립해 나가는 것"],a:3,
+    e:"【正解：4番】「収益のために製品中心的な観点で戦略を立てる」は旧パラダイム。現代マーケティングパラダイム：①顧客価値の実現②市場の多変化③双方向コミュニケーション④CSV・CSR。顧客中心が核心。",
+    p:"💡 旧パラダイム：제품중심。新パラダイム：고객가치 중심。この違いが試験に頻出。"},
+  {c:5,t:"s",q:"'시장지향적 사고'에 해당하지 않는 내용은?",ch:["시장과 고객을 보는 통찰력","전략의 출발점을 시장에서 시작함","창의적인 고객가치를 창출하기 위해 노력함","고객의 목소리에 귀 기울여 신제품을 개발해야 함"],a:3,
+    e:"【正解：4番】「顧客の声に耳を傾けて新製品を開発する」は市場志向的思考に見えますが、受動的な対応に留まります。市場志向的思考の核心は：①顧客を見る洞察力②出発点の転換③創造的な顧客価値創出（能動的）。",
+    p:"💡 市場志向＝単なる顧客の声のフォローではなく、能動的な가치창출（価値創造）が核心。"},
+  {c:5,t:"s",q:"Leading Organization이 되기 위해 요구되는 마케팅전략 조건 중 잘못된 것은?",ch:["고객에 대한 예리한 이해","명확히 정의된 시장","고객에게 새로운 가치를 창출하는 것","기업의 생산 및 운영 프로세스를 효율화하는 것"],a:3,
+    e:"【正解：4番】「In Search of Excellence」が示すLeading Organizationの3条件：①顧客への鋭い理解②明確に定義された市場③顧客への価値提供。「生産・運営プロセスの効率化」はオペレーション目標でありマーケティング戦略条件ではありません。",
+    p:"💡 Leading Organization 3条件：고객 이해/명확한 시장/고객 가치 제공。これを暗記。"},
+  {c:5,t:"s",q:"향후 치열한 경쟁환경과 짧아지는 제품수명주기에 대응하기 위해 기업들은 어떤 마케팅전략을 사용해야 하는가?",ch:["Sales-oriented","Product-oriented","Exchange-orientation","Market-oriented"],a:3,
+    e:"【正解：4番】ニューノーマルの競争激化・製品寿命短縮への対応策＝Market-oriented（시장지향적）マーケティング戦略。販売志向（売り込み）でも製品志向（いいものを作れば売れる）でもなく、市場・顧客ニーズから出発することが必要。",
+    p:"💡 時代の流れ：생산지향→판매지향→제품지향→시장지향→사회적마케팅 志向の進化。"},
+  {c:5,t:"s",q:"마케팅 패러다임 변화에서 CSV가 의미하는 것은?",ch:["Consumer Service Value","Creating Shared Value（고객과의 가치 공유）","Customer Satisfaction Variables","Corporate Social Verification"],a:1,
+    e:"【正解：2番】CSV＝Creating Shared Value（共有価値創造）。企業と顧客・社会が共に価値を創造・共有するという概念。CSR（企業の社会的責任）とともに現代マーケティングの重要な概念。",
+    p:"💡 CSV：고객과의 가치 공유。CSR：기업의 사회적 책임。両方を現代マーケティングの新패러다임として理解。"},
+  {c:5,t:"s",q:"마케팅에서 '품질'과 '이미지'의 관계를 가장 잘 설명한 것은?",ch:["품질이 충분조건, 이미지가 필요조건","품질과 이미지는 동등하다","품질이 필요조건, 이미지가 충분조건","이미지만 있으면 품질은 불필요하다"],a:2,
+    e:"【正解：3番】강의안 원문：「품질은 필요조건(제품)이지만, 이미지는 충분조건(인식)이다」。品質がなければ話にならないが（必要条件）、品質だけでは足りない。それに相応するイメージを作ることが十分条件。",
+    p:"💡 品質（필요조건）＋イメージ（충분조건）。ゲータレードの事例と合わせて理解。"},
+  {c:5,t:"s",q:"마케팅에서 Business Definition의 변화가 필요한 이유로 가장 적합한 것은?",ch:["생산 비용 절감","품질 좋다는 것만으로는 충분하지 않기 때문","더 많은 유통채널 확보","직원 교육 강화"],a:1,
+    e:"【正解：2番】「品質が良い」だけでは不十分。それに相応するイメージを作り育てなければならない。マーケティングは「品質ではなく認識の戦い」。Business Definitionを製品中心から顧客価値・経験中心に変えることが必要。",
+    p:"💡 Business Definitionの例：マクドナルドの「SHOWビジネス」、スタバの「第3の空間」。"},
+  {c:5,t:"s",q:"Marketing Science Institute가 강조하는 마케팅의 궁극적 목적은?",ch:["브랜드 인지도 향상","고객 수 극대화","재무적 수익 향상에 기여","신제품 개발 촉진"],a:2,
+    e:"【正解：3番】Marketing Science Institute：「上層部はマーケティングが財務的収益（financial returns）の向上に貢献することを求めている」。マーケティングは最終的に企業の財務成果につなげることが目的。",
+    p:"💡 マーケティングの最終目標：Shareholder Value向上。Value Chain의 최종 단계와 일치。"},
+  {c:5,t:"s",q:"현대 마케팅 패러다임에서 '쌍방향'의 의미로 가장 적합한 것은?",ch:["기업이 일방적으로 소비자에게 전달","기업과 고객의 쌍방향 선택과 커뮤니케이션","소비자가 일방적으로 요구","경쟁사와의 쌍방향 경쟁"],a:1,
+    e:"【正解：2番】現代マーケティングパラダイムの「双方向」：企業と顧客の쌍방향 선택（双方向選択）と쌍방향 커뮤니케이션（双方向コミュニケーション）。旧パラダイムは企業から消費者への一方向だった。",
+    p:"💡 新パラダイム：쌍방향 선택（기업↔고객）＋쌍방향 커뮤니케이션。SNS・플랫폼が媒介。"},
+  {c:5,t:"s",q:"새로운 마케팅 패러다임의 특성으로 올바른 것은?",ch:["급속한 국제화만 강조","윤리경영과 사회책임경영 강조","기술의 발전을 무시","내부 생산 효율만 중시"],a:1,
+    e:"【正解：2番】新マーケティングパラダイムの特性：①급속한 국제화②기술 발전·데이터 마케팅③윤리경영·사회책임경영（CSR）④사회적 마케팅⑤마케팅 관계의 새로운 역량。윤리와 CSR이 포함されている点がポイント。",
+    p:"💡 新パラダイム5要素：국제화/기술·데이터/윤리·CSR/사회적마케팅/관계역량"},
+
+  // ── 6. 고객가치·만족 ──
+  {c:6,t:"s",q:"customer satisfaction과 loyalty에 관한 설명으로 틀린 것은?",ch:["일반적으로 satisfaction이 큰 고객이 높은 loyalty를 가지고 있다","불평하는 고객은 loyalty 있는 고객이 되기에는 한계가 있다","loyalty가 큰 고객이 기업이익의 대부분을 창출한다","기존고객 유지 비용보다 신규고객 확보 비용이 훨씬 더 많이 든다"],a:1,
+    e:"【正解：2番】不満を言う顧客でも、適切に対応すれば高いロイヤルティ顧客になり得ます。「不満顧客は限界がある」は誤り。実際、不満をうまく解決された顧客は何も問題がなかった顧客より高いロイヤルティを示すことが多い。",
+    p:"💡 不満顧客は「不満→解決→高ロイヤルティ」になり得る。苦情対応の重要性。"},
+  {c:6,t:"s",q:"value(가치)에 관한 설명으로 틀린 것은?",ch:["value의 결정은 모든 소비자마다 동일하다","value는 구매자에 있어 제품 가격 이상의 의미를 뜻한다","소비자의 value는 기능적·심리적 benefit에 의해 결정된다","소비자는 자신에게 가장 큰 value를 줄 것이라고 믿는 제품을 구입한다"],a:0,
+    e:"【正解：1番】Valueは消費者ごとに異なります。同じ製品でも、人によって感じる価値は異なる（主観的判断）。Valueは機能的・心理的ベネフィットから決まり、価格以上の意味を持ちます。",
+    p:"💡 Valueの特性：①消費者ごとに異なる②価格以上の意味③機能的+心理的benefit。"},
+  {c:6,t:"s",q:"고객감동(Delighting Customers) 경영의 3가지 핵심 요소가 아닌 것은?",ch:["Technology(고객가치 품질력)","Relationships(고객만족·고객충성)","Mass production(대량 생산)","Tradition, but still works"],a:2,
+    e:"【正解：3番】顧客感動経営の3要素：①Technology（기술・품질력）②Relationships（관계・만족・충성）③Tradition（전통, but still works）。大量生産はオペレーションの概念であり、顧客感動経営の要素ではありません。",
+    p:"💡 고객감동 3요소：Technology+Relationships+Tradition。これを暗記。"},
+  {c:6,t:"s",q:"Value Chain에서 Market Performance 이후 최종적으로 이어지는 것은?",ch:["Customer Satisfaction","Customer Behavior","Shareholder Value","Customer Loyalty"],a:2,
+    e:"【正解：3番】Value Chain完全版：Customer Value→Customer Satisfaction→Customer Behavior→Market Performance→Shareholder Value。マーケティング活動は最終的に株主価値（주주가치）の向上につながります。",
+    p:"💡 Value Chain 5段階を順番で暗記：가치→만족→행동→시장성과→주주가치"},
+  {c:6,t:"s",q:"'소비자들이 구매하는 것은 제품이 아니라 꿈, 자부심, 일상의 행복'이라는 관점이 강조하는 마케팅 개념은?",ch:["가격 경쟁","고객가치(Customer Value) 중심 마케팅","대량 생산","유통망 확대"],a:1,
+    e:"【正解：2番】「服を売らないでください。代わりに洗練されたイメージと素敵なスタイルを売ってください」（LeBoeruf）。消費者は物ではなく夢・誇り・幸せという価値を買う。これがCustomer Value中心マーケティングの本質。",
+    p:"💡 LeBoeruf：「제발 내게 물건을 팔려고 하지 마세요」→물건이 아닌 가치를 팔아야 한다。"},
+  {c:6,t:"s",q:"'Satisfying needs in superior fashion'을 슬로건으로 삼은 기업의 마케팅 전략과 가장 관련 있는 것은?",ch:["원가 절감 전략","니즈를 뛰어넘는 우월한 방식으로 고객 만족","대량 광고 투자","가격 인하 경쟁"],a:1,
+    e:"【正解：2番】スターバックスのスローガン「Satisfying needs in superior fashion」：単にニーズを満たすだけでなく、それを超えた優れた方法で顧客を満足させること。コーヒー+空間+経験という総合的な価値提供。",
+    p:"💡 Satisfying needs in SUPERIOR fashion＝期待を超える（고객감동）こと。"},
+  {c:6,t:"s",q:"고객 충성도(Loyalty)에 관한 올바른 설명은?",ch:["loyalty가 낮은 고객이 기업 이익의 대부분을 창출","기존고객 유지 비용이 신규고객 확보 비용보다 훨씬 많이 든다","loyalty가 큰 고객이 기업이익의 대부분을 창출","불평 고객은 loyalty 고객이 될 수 없다"],a:2,
+    e:"【正解：3番】ロイヤルティの高い顧客（충성 고객）が企業利益の大部分を創出します。また既存顧客の維持コストより新規顧客獲得コストの方が数倍高い。だからCustomer Retentionが重要なのです。",
+    p:"💡 Loyalty顧客の価値：①利益の大部分創出②口コミ効果③新規獲得より維持コスト低"},
+  {c:6,t:"s",q:"아모레퍼시픽이 고객의 VALS를 파악하는 데 각별한 노력을 기울이는 이유는?",ch:["생산 비용 절감","가격 전략 수립","다양한 소비자에게 교감을 이끌어내기 위함","공급망 관리 효율화"],a:2,
+    e:"【正解：3番】VALS（Value And LifeStyle）：消費者の価値観とライフスタイルを把握する調査。アモーレパシフィックはVALSが異なる消費者それぞれに共感（교감）を引き出すためにこの分析を活用。顧客志向の実践例。",
+    p:"💡 VALS＝Value And LifeStyle。消費者をライフスタイルで分類するセグメンテーション手法。"},
+  {c:6,t:"s",q:"내게 보험상품을 팔려고 하지 말고 대신 팔아줘야 할 것으로 가장 적합한 것은?",ch:["더 많은 보장 범위","마음의 평화와 가족을 위한 안정된 미래","저렴한 보험료","다양한 보험 상품 선택지"],a:1,
+    e:"【正解：2番】LeBoerufの名言：保険商品ではなく「心の平和と家族のための安定した未来」を売るべき。Customer Value中心マーケティングの核心：顧客は製品でなく、その製品が提供する価値・感情・経験を求めている。",
+    p:"💡 LeBoeruf例：옷→스타일/보험→마음의 평화/책→즐거운 시간。物ではなく価値を売る。"},
+  {c:6,t:"s",q:"고객 만족이 높은 기업의 장점으로 가장 적합한 것은?",ch:["단기 판매량 증가","광고비 절감","고객 충성도와 반복 구매 증가","직원 이직률 감소"],a:2,
+    e:"【正解：3番】高い顧客満足の連鎖：Customer Satisfaction→Customer Loyalty→反復購買→企業利益→株主価値。短期的な販売量より長期的なロイヤルティと反復購買が企業の持続的成長につながります。",
+    p:"💡 顧客満足→ロイヤルティ→反復購買→利益 の連鎖がValue Chainの核心。"},
+
+  // ── 7. 포지셔닝·차별화 ──
+  {c:7,t:"s",q:"제품의 포지셔닝 전략은 자사 제품의 _____ 이미지를 경쟁제품들과 비교하여 _____ 의 마음속에서 차지하는 위치를 말한다.",ch:["가치제안, 경쟁사","긍정적인, 소비자","긍정적인, 자사","가치제안, 소비자"],a:1,
+    e:"【正解：2番】Positioning：自社製品の「ポジティブなイメージ」を競合と比較して「消費者」の心の中に位置づけること。消費者の認識（인식）の中での位置が重要。ポジショニングは消費者の頭の中の戦い。",
+    p:"💡 Positioning＝소비자 마음속에서의 위치。物理的な製品ではなく認識の問題。"},
+  {c:7,t:"s",q:"다음 중 Brand 전략의 예로 적합하지 않은 것은?",ch:["소비자들은 브랜드에 대해 많은 것을 기억하지 않는다","브랜드에 대한 주요 속성을 많이 전달하려고 하면 오히려 역효과가 일어날 수 있다","브랜드전략은 현대 마케팅에서 그 중요도가 떨어지고 있다","특정 카테고리의 대표가 되는 것은 매우 중요하다"],a:2,
+    e:"【正解：3番】ブランド戦略の重要度は現代マーケティングでむしろ増大しています。「브랜드전략은 중요도가 떨어지고 있다」は誤り。ブランドは消費者の認識を形成する核心的な差別化ツール。",
+    p:"💡 ブランド戦略のポイント：①少なく覚える②1-2属性に集中③カテゴリー代表になる。"},
+  {c:7,t:"s",q:"USP(Unique Selling Proposition)를 채택했을 때의 장점으로 가장 적합한 것은?",ch:["더 많은 고객층에 어필 가능","타겟 시장에 명확한 커뮤니케이션 가능","더 높은 가격 설정 가능","경쟁사 모방이 어려움"],a:1,
+    e:"【正解：2番】USP（独自販売提案）の採用メリット：①ターゲット市場への明確なコミュニケーション②従業員が何が重要かを明確に理解③組織全体が中心ポジションに整合。一点集中で伝わりやすくなる。",
+    p:"💡 USP＝하나의 핵심 혜택에 집중。「1등」 포지셔닝: best performance/safest/fastest 등。"},
+  {c:7,t:"s",q:"3M이 신제품 출시 시 자사만의 강점을 부각시키는 마케팅 전략은?",ch:["Concentrated marketing","USP(Unique Selling Proposition)","SWOT 분석","Market environment"],a:1,
+    e:"【正解：2番】3Mが一般消費者に自社だけの強みを強調するマーケティング戦略＝USP。出시초기에 경쟁사와의 차별화된 가치를 일반소비자에게 강조하기 위해 자사의 강점을 부각시키는 USP전략을 채택。",
+    p:"💡 3M事例：간단한 상처→세균 감염 방지→독自の技術→USPで差別化。"},
+  {c:7,t:"s",q:"소비자 기호변화로 기존 포지셔닝이 경쟁우위를 잃었을 때 마케터가 고려할 수 있는 전략은?",ch:["Market segmentation","Repositioning(리포지셔닝)","Mass marketing","Market penetration"],a:1,
+    e:"【正解：2番】Repositioning（리포지셔닝）：消費者の好みの変化や強力な競合参入などにより既存ポジショニングが競争優位を失った場合、新しいポジションに再配置する戦略。",
+    p:"💡 포지셔닝 変更が必要な場合：경쟁우위 상실/소비자 기호 변화/경쟁사 진입。"},
+  {c:7,t:"s",q:"Differentiation(차별화)에서 '경쟁의 근간이 되는 성능은 다차원이다'가 의미하는 것은?",ch:["가격만이 차별화 요소","차별화는 한 가지 요소에만 집중해야 한다","차별화는 속도·편리성·커스터마이징 등 여러 차원에서 이루어진다","제품 품질만이 유일한 차별화 요소"],a:2,
+    e:"【正解：3番】差別化の多次元性：Customization・Speed-to-market・Location・Financing・Comboなど。競争の基盤となる性能は一次元（価格や品質）ではなく多次元。「顧客が求める真の価値を引き出す」ことが重要。",
+    p:"💡 차별화 다차원：원하는대로(customization)/빨리(speed)/편리(location)/쉽게(financing)"},
+  {c:7,t:"s",q:"경쟁우위(Competitive Advantage)를 달성하는 핵심 방법은?",ch:["가격 인하","Market Segmentation","Differentiation(차별화)","Target marketing"],a:2,
+    e:"【正解：3番】競争優位の達成＝Differentiation（차별화）。競合他社より優れた価値を提供することで競争優位を確立。単なる価格引き下げは持続的な競争優位にならない。差別化した位置（Positioning）が重要。",
+    p:"💡 競争優位＝Differentiation→Positioning。STPの最終目標は競争優位の確立。"},
+  {c:7,t:"s",q:"'number one' 포지셔닝 전략의 예로 적합하지 않은 것은?",ch:["Best performance","Lowest price","Most common","Safest"],a:2,
+    e:"【正解：3番】「最も一般的（most common）」はポジショニングの差別点になりません。効果的なナンバーワンポジション：best performance/best service/lowest price/safest/fastest/most reliable/most prestigious など。",
+    p:"💡 1등 포지셔닝 키워드：best/lowest/safest/fastest/most reliable/most prestigious 等。"},
+
+  // ── 8. 환경분석 ──
+  {c:8,t:"s",q:"마케팅 환경(Marketing Environment)에 대한 설명으로 올바른 것은?",ch:["기업 내부 요인만 포함","마케팅 환경은 완전히 통제 가능","목표 고객과의 관계 구축에 영향을 미치는 조직 외부의 행위자와 힘들로 구성","경쟁사만 포함"],a:2,
+    e:"【正解：3番】Marketing Environment：目標顧客との関係構築能力に影響を与える組織外部の行為者と力で構成。Micro（近くの行為者）とMacro（より大きな社会的力）に区分され、企業は環境を分析して機会を掴み脅威に対応します。",
+    p:"💡 マーケティング環境＝조직 외부의 행위자와 힘들。Micro＋Macroで構成。"},
+  {c:8,t:"s",q:"미시환경(Micro-environment)에 해당하는 요소를 모두 포함한 것은?",ch:["공급자·중간상·고객·경쟁자·공중","인구통계·경제·자연·기술·정치·문화","공급자·인구통계·고객·정치·공중","중간상·경제·자연·경쟁자·기술"],a:0,
+    e:"【正解：1番】Micro-environment（미시환경）6要素：自社（The company）・供給者（Suppliers）・マーケティング中間業者・顧客・競合者・公衆（Publics）。거시환경6요소는DENTPC（인구통계/경제/자연/기술/정치/문화）。",
+    p:"💡 미시환경 6요소：회사/공급자/중간상/고객/경쟁자/공중。거시환경：DENTPC。"},
+  {c:8,t:"s",q:"마케팅 인텔리전스와 조사(Research)를 사용하는 주된 목적은?",ch:["경쟁사 제품을 모방하기 위해","환경에 관한 정보를 수집하여 기회를 활용하고 위협을 극복하기 위해","생산 비용을 절감하기 위해","직원 채용을 위해"],a:1,
+    e:"【正解：2番】Marketing intelligence & Research の目的：環境情報を収集し、機会（Opportunity）を活用し、脅威（Threat）に対応するため。マーケターが環境を研究することで、適切なマーケティング戦略を立案できます。",
+    p:"💡 환경 분석 목적：기회 활용＋위협 극복。インプットがSWOT分析につながる。"},
+  {c:8,t:"s",q:"거시환경(Macro-environment)에 대한 설명으로 올바른 것은?",ch:["기업이 충분히 통제 가능한 환경","미시환경보다 기업에 미치는 영향이 작다","기업의 통제를 벗어난 더 큰 사회적 힘들","경쟁사와 직접 관련된 환경"],a:2,
+    e:"【正解：3番】Macro-environment：企業のコントロールを超えた、より大きな社会的力。企業はこれらの力に対応するしかない。MicroとMacroの違い：Microは近くの행위자（actor）、Macroは보다 큰 사회적 힘（force）。",
+    p:"💡 거시환경＝기업이 통제 불가능한 큰 힘。미시환경＝기업에 가까운 행위자들。"},
+  {c:8,t:"s",q:"다음 중 Macro-environment의 'Demographic forces'가 마케팅에 미치는 영향의 예로 가장 적합한 것은?",ch:["경쟁사의 신제품 출시","고령화 사회로 인한 실버 마케팅 성장","공급자의 원가 상승","정부 규제 강화"],a:1,
+    e:"【正解：2番】Demographic forces（인구통계적 힘）：人口構造の変化がマーケティングに影響。高齢化社会→シルバーマーケットの成長、少子化→子供向け市場の縮小など。競合の新製品はMicro、原価上昇もMicro（Supplier）。",
+    p:"💡 Demographic forces例：고령화/저출산/1인 가구 증가/다문화。これらが市場構造を変える。"},
+  {c:8,t:"s",q:"마케팅 환경 분석에서 기회(Opportunity)와 위협(Threat)은 어디에서 도출되는가?",ch:["내부 환경","외부 환경","경쟁사 분석","고객 설문"],a:1,
+    e:"【正解：2番】SWOT分析の基本原則：O（機회）とT（위협）は外部環境から、S（강점）とW（약점）は内部環境から導き出します。この区分がSWOT分析の最も基本的なルールです。",
+    p:"💡 SW＝내부，OT＝외부。これを間違えると全問題に影響するので絶対覚える。"},
+  {c:8,t:"s",q:"플랫폼 기반 비즈니스(예: 결제 서비스)에서 가맹점과 소비자 중 한쪽이 이탈하면 다른 한쪽도 이탈하는 속성은?",ch:["가격 탄력성","양면 시장(Two-sided market)의 특성","공급망 관리","고객 세분화"],a:1,
+    e:"【正解：2番】プラットフォームの「ナイトクラブの例」：男性（加盟店）と女性（消費者）のどちらかが興味を失えば、もう一方も去る。これが두 sided market（両面市場）の特性。プラットフォームビジネスの核心原理。",
+    p:"💡 両面市場（양면 시장）：가맹점（공급측）＋소비자（수요측）의 균형が重要。카카오/우버/에어비앤비가 例。"},
+  {c:8,t:"s",q:"마케팅 환경 분석의 목적으로 가장 적합한 것은?",ch:["내부 생산 효율 극대화","환경 변화의 기회를 포착하고 위협에 대응하기 위해","직원 복지 향상","브랜드 로고 디자인 개선"],a:1,
+    e:"【正解：2番】マーケティング環境分析の目的：環境の変化から機회（기회）を掴み、위협（위협）に対応するため。Marketing intelligence & Researchを通じて情報を収集し、SWOT分析に反映させます。",
+    p:"💡 환경 분석 목적：기회 포착＋위협 대응。インプットがSWOT→マーケティング戦略につながる。"},
+
+  // ── 9. 단답형 ──
+  {c:9,t:"sh",q:"시장기회분석(MOA)의 결과물로 등장하는 분석 도구는 무엇인가?",a:"SWOT 분석",e:"MOA（市場機会分析）の結果として導き出されるのがSWOT分析。外部の機회・위협、内部の강점・약점を整理。"},
+  {c:9,t:"sh",q:"시장 환경변화에서 자사의 영향력을 벗어나 사회적 변화가 일어나는 큰 트렌드를 분석하는 과정을 _______ 환경분석이라고 한다.",a:"거시적 (Macro)",e:"거시환경（マクロ環境）：DENTPC（인구통계/경제/자연/기술/정치/문화）。企業のコントロール外の大きな社会的力。"},
+  {c:9,t:"sh",q:"4P 전략의 하나인 Product 전략을 소비자 관점의 4C 전략으로 전환한다면?",a:"Customer Solution",e:"4P→4C転換：Product→Customer Solution（顧客の問題解決）。売り手視点から買い手視点へのシフト。"},
+  {c:9,t:"sh",q:"마케팅은 품질이 아니고 _______ 의 싸움이다. 따라서 그에 상응하는 이미지를 가꾸어주어야 한다.",a:"인식 (Perception)",e:"マーケティングは品質ではなく認識（인식）の戦い。品質＝필요조건、イメージ＝충분조건。"},
+  {c:9,t:"sh",q:"소비자의 니즈와 원츠를 충족시켜 주기 위해 기업이 제공하는 제품·서비스·정보·경험의 조합을 현대 마케팅에서는?",a:"Offering",e:"Offering＝製品＋サービス＋情報＋経験の総体。Marketからニーズを満たすために提供されるすべて。"},
+  {c:9,t:"sh",q:"신제품을 출시하거나 기존제품을 보완할 경우, 마케터는 표적소비자의 _______ needs를 중점적으로 살펴봐야 한다.",a:"Latent (잠재적)",e:"Latent Needs（잠재적 니즈）：消費者自身も認識していない潜在的な欲求。イノベーションのヒントはここに。"},
+  {c:9,t:"sh",q:"소비자의 기호변화로 기존 포지셔닝이 경쟁우위를 잃었을 때 마케터가 고려할 수 있는 전략은?",a:"리포지셔닝 (Repositioning)",e:"Repositioning：기존 포지셔닝이 유효하지 않을 때 새로운 위치로 재배치하는 전략。"},
+  {c:9,t:"sh",q:"스마트폰 없이 생각하거나 생활하는 것을 힘들어하는 사람(세대)을 가리키는 신조어는?",a:"포노 사피엔스 (Phono Sapiens)",e:"Phono Sapiens：영국 이코노미스트가 명명。Homo Sapiens（지혜있는 인간）をもじって「지혜있는 전화기」。"},
+  {c:9,t:"sh",q:"기업들이 자사의 이익에만 연연하지 않고 자연보호 캠페인·친환경 제품개발 등의 활동을 하는 것은 _______ 마케팅 프로그램이다.",a:"사회적 (Social)",e:"社会的マーケティング（사회적 마케팅）：企業が公共の利益のために行う活動。CSR（사회적 책임）の실천。"},
+  {c:9,t:"sh",q:"세분시장전략에서 다양한 세분시장을 표적으로 하여 각 세분시장마다 상이한 offer를 사용하는 것을 _______ marketing 전략이라고 한다.",a:"Differentiated (차별화된)",e:"Differentiated marketing：複数セグメントにそれぞれ異なるオファーを提供。GAPが代表例。"},
+  {c:9,t:"sh",q:"4P 전략에서 Promotion을 소비자 관점의 4C로 전환하면?",a:"Communication",e:"Promotion（일방향 판매촉진）→Communication（双方향 소통）。現代では企業と顧客の쌍방향 소통が重要。"},
+  {c:9,t:"sh",q:"시장환경에서 공급자·중간상·고객·경쟁자·공중을 포함하는 환경을 _______ 환경이라고 한다.",a:"미시 (Micro) 환경",e:"Micro-environment（미시환경）：企業に近い行為者。거시환경（DENTPC）と区別すること。"},
+  {c:9,t:"sh",q:"'소유가 아닌 사용이 지배한다'는 개념을 제시한 학자는 누구인가?",a:"Jeremy Rifkin (제레미 리프킨)",e:"リフキンの「소유의 종말（Age of Access）」：使用が所有を支配する時代。Amazon・Airbnb・Boeingが例。"},
+  {c:9,t:"sh",q:"STP 전략에서 각 세분시장의 매력도를 평가하고 진입할 세분시장을 선택하는 단계는?",a:"Target Marketing (표적시장 선정)",e:"Targeting：세분시장의 매력도를 평가하고 진입 시장을 선택。STPの「T」ステップ。"},
+  {c:9,t:"sh",q:"맥도날드가 '우리는 햄버거 비즈니스가 아닌 _______ 비즈니스'라고 정의했다.",a:"SHOW",e:"マクドナルドのBusiness Definition：ハンバーガーではなくSHOWビジネス。QSC&V（品質・サービス・清潔・価値）が核心。"},
+  {c:9,t:"sh",q:"포지셔닝 문장(Positioning Statement)의 형식: To [target], [Brand] is the [concept] that [_______].",a:"point-of-difference (차별점/POD)",e:"ポジショニング文の最重要部分＝POD（差別点）。「なぜ競合ではなく当社なのか」を示す。"},
+  {c:9,t:"sh",q:"스타벅스가 성공한 핵심 요인으로, 집도 직장도 아닌 _______ 을(를) 창출한 것이 꼽힌다.",a:"제3의 공간 (Third Place)",e:"スタバの成功秘訣：コーヒー品質+「第3の空間（집도 직장도 아닌 장소）」という경험 가치의 제공。"},
+  {c:9,t:"sh",q:"가치사슬(Value Chain)에서 고객가치→고객만족→고객행동→시장성과 이후 최종 단계는?",a:"주주가치 (Shareholder Value)",e:"Value Chain最終段階＝Shareholder Value。マーケティングは最終的に株主価値の向上につながる。"},
+  {c:9,t:"sh",q:"'인터넷+클라우드+어플 = 고도화 정보시스템 = 고도화 생명체'로 이어지는 비즈니스 진화를 _______ 으로의 진화라고 한다.",a:"플랫폼 (Platform)",e:"インターネット＋クラウド＋アプリ＝高度化情報システム＝플랫폼 비즈니스로의 진화。所有から使用へ。"},
+  {c:9,t:"sh",q:"CSV는 무엇의 약자이며, 마케팅에서 어떤 의미인가?",a:"Creating Shared Value（고객과의 가치 공유）",e:"CSV＝Creating Shared Value。企業と顧客・社会が共に価値を創造・共有。CSR（企業의 사회적 책임）とセットで理解。"}
+];
+
+document.getElementById("total-cnt").textContent = Q.length;
+
+let curQ = 0, answered = {}, okCnt = 0, ngCnt = 0, curCat = -1;
+
+function getFiltered() {
+  return curCat === -1 ? Q : Q.filter(q => q.c === curCat);
+}
+
+function buildTabs() {
+  const row = document.getElementById("tab-row");
+  row.innerHTML = "";
+  const mk = (label, cat) => {
+    const b = document.createElement("button");
+    b.className = "tab" + (curCat === cat ? " active" : "");
+    b.textContent = label;
+    b.onclick = () => { curCat = cat; curQ = 0; buildTabs(); render(); };
+    row.appendChild(b);
+  };
+  mk("전체", -1);
+  CATS.forEach((c, i) => mk(c, i));
+}
+
+function buildDots(qs) {
+  const nav = document.getElementById("qdots");
+  nav.innerHTML = "";
+  qs.forEach((q, i) => {
+    const gi = Q.indexOf(q);
+    const d = document.createElement("div");
+    d.className = "qdot";
+    if (i === curQ) d.classList.add("cur");
+    if (answered[gi] !== undefined) {
+      if (q.t === "sh") d.classList.add("dsh");
+      else if (answered[gi] === q.a) d.classList.add("dok");
+      else d.classList.add("dng");
+    }
+    d.textContent = i + 1;
+    d.onclick = () => { curQ = i; render(); };
+    nav.appendChild(d);
+  });
+}
+
+function render() {
+  const qs = getFiltered();
+  if (!qs.length) { document.getElementById("quiz-area").innerHTML = "<p style='color:var(--muted);padding:1rem'>해당 카테고리 문제가 없습니다.</p>"; return; }
+  if (curQ >= qs.length) curQ = qs.length - 1;
+  const q = qs[curQ];
+  const gi = Q.indexOf(q);
+  const done = answered[gi] !== undefined;
+
+  const pct = Math.round(((curQ + 1) / qs.length) * 100);
+  document.getElementById("pfill").style.width = pct + "%";
+  document.getElementById("prog-text").textContent = `${curQ + 1} / ${qs.length}`;
+
+  const badge = q.t === "s"
+    ? `<span class="qbadge badge-s">선택형</span>`
+    : `<span class="qbadge badge-sh">단답형</span>`;
+  const catBadge = `<span class="cat-badge">${CATS[q.c]}</span>`;
+
+  let html = `<div class="qcard">
+    <div class="qmeta"><span class="qnum">${curQ + 1}번</span>${badge}${catBadge}</div>
+    <div class="qtext">${q.q}</div>`;
+
+  if (q.t === "s") {
+    html += `<div class="choices">`;
+    q.ch.forEach((c, i) => {
+      let cls = "";
+      if (done) { if (i === q.a) cls = " correct"; else if (i === answered[gi] && i !== q.a) cls = " wrong"; }
+      html += `<button class="choice${cls}" ${done ? "disabled" : ""} onclick="selectAns(${gi},${i})"><strong>${i+1}.</strong> ${c}</button>`;
+    });
+    html += `</div>`;
+    if (done) {
+      html += `<div class="explanation show">
+        <div class="exp-ans">✅ 정답: ${q.a + 1}번 — ${q.ch[q.a]}</div>
+        <div class="exp-jp">${q.e}</div>
+        ${q.p ? `<div class="exp-point">${q.p}</div>` : ''}
+      </div>`;
+    }
+  } else {
+    html += `<input class="sinput" id="sinp-${gi}" type="text" placeholder="답을 입력하세요..." value="${done ? answered[gi] : ''}" ${done ? "disabled" : ""}>`;
+    html += `<button class="sbtn" onclick="submitShort(${gi})" ${done ? "disabled" : ""}>정답 확인</button>`;
+    if (done) {
+      html += `<div class="ans-reveal show">
+        📝 모범답안: <strong>${q.a}</strong><br>
+        <span style="font-size:12px;color:var(--muted);margin-top:4px;display:block">${q.e}</span>
+      </div>`;
+    }
+  }
+
+  html += `</div>`;
+  document.getElementById("quiz-area").innerHTML = html;
+  buildDots(qs);
+  updateStats(qs);
+}
+
+function selectAns(gi, chosen) {
+  if (answered[gi] !== undefined) return;
+  answered[gi] = chosen;
+  const q = Q[gi];
+  if (chosen === q.a) okCnt++; else ngCnt++;
+  render();
+}
+
+function submitShort(gi) {
+  const el = document.getElementById("sinp-" + gi);
+  answered[gi] = el ? (el.value || "(제출됨)") : "(제출됨)";
+  render();
+}
+
+function updateStats(qs) {
+  const selDone = qs.filter(q => q.t === "s" && answered[Q.indexOf(q)] !== undefined).length;
+  const shDone = qs.filter(q => q.t === "sh" && answered[Q.indexOf(q)] !== undefined).length;
+  const totalDone = selDone + shDone;
+  document.getElementById("st-done").textContent = totalDone;
+  document.getElementById("st-ok").textContent = okCnt;
+  document.getElementById("st-ng").textContent = ngCnt;
+  const base = okCnt + ngCnt;
+  document.getElementById("st-pct").textContent = base > 0 ? Math.round(okCnt / base * 100) + "%" : "0%";
+  document.getElementById("st-rem").textContent = qs.length - totalDone;
+}
+
+function nextQ() { const qs = getFiltered(); if (curQ < qs.length - 1) { curQ++; render(); } }
+function prevQ() { if (curQ > 0) { curQ--; render(); } }
+function skipUnanswered() {
+  const qs = getFiltered();
+  for (let i = curQ + 1; i < qs.length; i++) { if (answered[Q.indexOf(qs[i])] === undefined) { curQ = i; render(); return; } }
+  for (let i = 0; i < curQ; i++) { if (answered[Q.indexOf(qs[i])] === undefined) { curQ = i; render(); return; } }
+}
+function resetAll() { answered = {}; okCnt = 0; ngCnt = 0; curQ = 0; buildTabs(); render(); }
+
+buildTabs();
+render();
+</script>
+</body>
+</html>
